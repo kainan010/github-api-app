@@ -3,7 +3,10 @@ package com.naniak.githubapi.feature.repo_detail.data.mapper
 import com.naniak.githubapi.core.database.entity.RepositoryEntity
 import com.naniak.githubapi.feature.repo_detail.data.dto.OwnerDto
 import com.naniak.githubapi.feature.repo_detail.data.dto.RepositoryDto
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 class RepositoryMapperTest {

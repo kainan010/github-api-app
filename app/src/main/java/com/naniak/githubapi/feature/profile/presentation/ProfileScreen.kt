@@ -1,26 +1,57 @@
 package com.naniak.githubapi.feature.profile.presentation
 
-import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.AccountTree
+import androidx.compose.material.icons.filled.Business
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PersonOutline
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -40,9 +71,14 @@ import androidx.compose.ui.tooling.preview.Preview
 fun ProfileScreen(
     onBackClick: () -> Unit,
     onRepoClick: (owner: String, repo: String) -> Unit,
-    viewModel: ProfileViewModel = koinViewModel()
+    viewModel: ProfileViewModel? = null
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    if ((LocalInspectionMode.current || LocalView.current.isInEditMode) && viewModel == null) {
+        FullScreenLoading() // Just a placeholder for preview
+        return
+    }
+    val actualViewModel = viewModel ?: koinViewModel<ProfileViewModel>()
+    val uiState by actualViewModel.uiState.collectAsState()
 
     Column(
         modifier = Modifier
@@ -78,7 +114,7 @@ fun ProfileScreen(
             is ProfileUiState.Loading -> FullScreenLoading()
             is ProfileUiState.Error -> ErrorMessage(
                 message = state.message,
-                onRetry = { viewModel.loadProfile() }
+                onRetry = { actualViewModel.loadProfile() }
             )
             is ProfileUiState.Success -> ProfileContent(
                 user = state.user,
@@ -430,8 +466,8 @@ fun RepoCardPreview() {
         name = "github-api-app",
         fullName = "kainan010/github-api-app",
         description = "Android Native Modern Client in Jetpack Compose + Koin + Room",
+        ownerLogin = "kainan010",
         htmlUrl = "https://github.com/kainan010/github-api-app",
-        fork = false,
         stargazersCount = 99,
         watchersCount = 10,
         forksCount = 5,
@@ -459,26 +495,24 @@ fun ProfileContentPreview() {
         login = "kainan010",
         id = 1,
         avatarUrl = "",
+        htmlUrl = "https://github.com/kainan010",
         name = "Kainan",
         company = "Company Inc.",
         blog = "https://kainan.dev",
         location = "São Paulo, Brazil",
-        email = null,
         bio = "Android Developer | Modern Cyberpunk UI/UX Enthusiast",
         publicRepos = 42,
-        publicGists = 0,
         followers = 1337,
         following = 150,
-        createdAt = "2020-01-01T00:00:00Z",
-        updatedAt = "2026-06-01T00:00:00Z"
+        createdAt = "2020-01-01T00:00:00Z"
     )
     val mockRepo = Repository(
         id = 1,
         name = "github-api-app",
         fullName = "kainan010/github-api-app",
         description = "Android Native Modern Client in Jetpack Compose + Koin + Room",
+        ownerLogin = "kainan010",
         htmlUrl = "https://github.com/kainan010/github-api-app",
-        fork = false,
         stargazersCount = 99,
         watchersCount = 10,
         forksCount = 5,

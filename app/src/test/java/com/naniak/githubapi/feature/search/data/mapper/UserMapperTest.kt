@@ -2,7 +2,8 @@ package com.naniak.githubapi.feature.search.data.mapper
 
 import com.naniak.githubapi.core.database.entity.UserEntity
 import com.naniak.githubapi.feature.search.data.dto.UserDto
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class UserMapperTest {
