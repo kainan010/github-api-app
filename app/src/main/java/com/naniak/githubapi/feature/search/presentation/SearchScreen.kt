@@ -36,6 +36,8 @@ import com.naniak.githubapi.core.ui.components.LoadingIndicator
 import com.naniak.githubapi.core.ui.theme.AppColors
 import com.naniak.githubapi.feature.search.domain.model.User
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.ui.tooling.preview.Preview
+
 
 @Composable
 fun SearchScreen(
@@ -338,6 +340,56 @@ private fun UserCard(
                 tint = AppColors.TextTertiary,
                 modifier = Modifier.size(20.dp)
             )
+        }
+    }
+}
+
+@Preview(name = "User Card - Cyberpunk", showBackground = true, backgroundColor = 0xFF0A0E1A)
+@Composable
+fun UserCardPreview() {
+    MaterialTheme {
+        Box(
+            modifier = Modifier
+                .background(androidx.compose.ui.graphics.Color(0xFF0A0E1A))
+                .padding(16.dp)
+        ) {
+            UserCard(
+                user = User(
+                    id = 1,
+                    login = "kainan010",
+                    avatarUrl = "",
+                    type = "User"
+                ),
+                onClick = {}
+            )
+        }
+    }
+}
+
+@Preview(name = "Search Idle - Cyberpunk", showBackground = true, backgroundColor = 0xFF0A0E1A)
+@Composable
+fun IdleContentPreview() {
+    MaterialTheme {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(androidx.compose.ui.graphics.Color(0xFF0A0E1A))
+        ) {
+            IdleContent()
+        }
+    }
+}
+
+@Preview(name = "Search Empty - Cyberpunk", showBackground = true, backgroundColor = 0xFF0A0E1A)
+@Composable
+fun EmptyContentPreview() {
+    MaterialTheme {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(androidx.compose.ui.graphics.Color(0xFF0A0E1A))
+        ) {
+            EmptyContent()
         }
     }
 }

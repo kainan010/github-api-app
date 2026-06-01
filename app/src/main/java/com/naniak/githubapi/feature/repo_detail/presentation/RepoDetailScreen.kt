@@ -23,6 +23,8 @@ import com.naniak.githubapi.core.ui.components.FullScreenLoading
 import com.naniak.githubapi.core.ui.theme.AppColors
 import com.naniak.githubapi.feature.repo_detail.domain.model.Repository
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.ui.tooling.preview.Preview
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -303,5 +305,35 @@ private fun DateInfoRow(label: String, date: String) {
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.TextPrimary
         )
+    }
+}
+
+@Preview(name = "Repo Detail - Cyberpunk", showBackground = true, backgroundColor = 0xFF0A0E1A)
+@Composable
+fun RepoDetailContentPreview() {
+    val mockRepo = Repository(
+        id = 1,
+        name = "github-api-app",
+        fullName = "kainan010/github-api-app",
+        description = "Android Native Modern Client in Jetpack Compose + Koin + Room",
+        htmlUrl = "https://github.com/kainan010/github-api-app",
+        fork = false,
+        stargazersCount = 99,
+        watchersCount = 10,
+        forksCount = 5,
+        language = "Kotlin",
+        createdAt = "2026-05-01T00:00:00Z",
+        updatedAt = "2026-06-01T00:00:00Z",
+        isPrivate = false,
+        isFork = false
+    )
+    MaterialTheme {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(androidx.compose.ui.graphics.Color(0xFF0A0E1A))
+        ) {
+            RepoDetailContent(repo = mockRepo)
+        }
     }
 }

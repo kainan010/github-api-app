@@ -32,6 +32,8 @@ import com.naniak.githubapi.core.ui.theme.AppColors
 import com.naniak.githubapi.feature.profile.domain.model.UserDetail
 import com.naniak.githubapi.feature.repo_detail.domain.model.Repository
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.ui.tooling.preview.Preview
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -416,6 +418,88 @@ private fun RepoCard(
                     )
                 }
             }
+        }
+    }
+}
+
+@Preview(name = "Repo Card - Cyberpunk", showBackground = true, backgroundColor = 0xFF0A0E1A)
+@Composable
+fun RepoCardPreview() {
+    val mockRepo = Repository(
+        id = 1,
+        name = "github-api-app",
+        fullName = "kainan010/github-api-app",
+        description = "Android Native Modern Client in Jetpack Compose + Koin + Room",
+        htmlUrl = "https://github.com/kainan010/github-api-app",
+        fork = false,
+        stargazersCount = 99,
+        watchersCount = 10,
+        forksCount = 5,
+        language = "Kotlin",
+        createdAt = "2026-05-01T00:00:00Z",
+        updatedAt = "2026-06-01T00:00:00Z",
+        isPrivate = false,
+        isFork = false
+    )
+    MaterialTheme {
+        Box(
+            modifier = Modifier
+                .background(androidx.compose.ui.graphics.Color(0xFF0A0E1A))
+                .padding(16.dp)
+        ) {
+            RepoCard(repo = mockRepo, onClick = {})
+        }
+    }
+}
+
+@Preview(name = "Profile Screen - Cyberpunk", showBackground = true, backgroundColor = 0xFF0A0E1A)
+@Composable
+fun ProfileContentPreview() {
+    val mockUser = UserDetail(
+        login = "kainan010",
+        id = 1,
+        avatarUrl = "",
+        name = "Kainan",
+        company = "Company Inc.",
+        blog = "https://kainan.dev",
+        location = "São Paulo, Brazil",
+        email = null,
+        bio = "Android Developer | Modern Cyberpunk UI/UX Enthusiast",
+        publicRepos = 42,
+        publicGists = 0,
+        followers = 1337,
+        following = 150,
+        createdAt = "2020-01-01T00:00:00Z",
+        updatedAt = "2026-06-01T00:00:00Z"
+    )
+    val mockRepo = Repository(
+        id = 1,
+        name = "github-api-app",
+        fullName = "kainan010/github-api-app",
+        description = "Android Native Modern Client in Jetpack Compose + Koin + Room",
+        htmlUrl = "https://github.com/kainan010/github-api-app",
+        fork = false,
+        stargazersCount = 99,
+        watchersCount = 10,
+        forksCount = 5,
+        language = "Kotlin",
+        createdAt = "2026-05-01T00:00:00Z",
+        updatedAt = "2026-06-01T00:00:00Z",
+        isPrivate = false,
+        isFork = false
+    )
+    MaterialTheme {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(androidx.compose.ui.graphics.Color(0xFF0A0E1A))
+        ) {
+            ProfileContent(
+                user = mockUser,
+                repos = listOf(mockRepo, mockRepo.copy(id = 2, name = "koin-compose")),
+                isLoadingRepos = false,
+                onRepoClick = { _, _ -> }
+            )
         }
     }
 }
