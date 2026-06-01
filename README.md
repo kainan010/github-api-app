@@ -1,3 +1,5 @@
+
+
 # 🛸 GitHub Explorer — Android Client (Modern Cyberpunk Edition)
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-purple.svg?style=for-the-badge&logo=kotlin)](https://kotlinlang.org)
@@ -16,6 +18,13 @@ Um cliente nativo do **GitHub** para Android completamente modernizado, constru�
 ## 📱 Demonstração de Uso
 
 Veja o aplicativo em funcionamento, realizando uma busca rápida pelo usuário `kainan010`, visualizando o perfil completo (offline-first) e acessando os detalhes do repositório:
+
+
+https://github.com/user-attachments/assets/b8652802-71a2-41c2-92a1-8d4dcd7d27ac
+
+
+
+
 
 <p align="center">
   <img src="media/demo.gif" width="320" alt="Demonstração do GitHub Explorer" />
