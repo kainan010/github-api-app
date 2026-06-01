@@ -13,6 +13,23 @@ Um cliente nativo do **GitHub** para Android completamente modernizado, constru�
 
 ---
 
+## 📱 Demonstração de Uso
+
+Veja o aplicativo em funcionamento, realizando uma busca rápida pelo usuário `kainan010`, visualizando o perfil completo (offline-first) e acessando os detalhes do repositório:
+
+<p align="center">
+  <img src="media/demo.gif" width="320" alt="Demonstração do GitHub Explorer" />
+</p>
+
+<!-- DICA: Se o seu arquivo for um vídeo .mp4 ao invés de um .gif, você pode descomentar o bloco abaixo e comentar o bloco do <img> acima: -->
+<!--
+<p align="center">
+  <video src="media/demo.mp4" width="320" controls autoplay loop muted></video>
+</p>
+-->
+
+---
+
 ## 🎨 Design & Estética: Cyberpunk Neon Dark Mode
 
 O aplicativo foi projetado para impressionar visualmente, deixando de lado as cores genéricas e adotando uma paleta de cores futurista harmônica de alto contraste com micro-animações sutis de feedback de toque, carregamento e transições suaves.
