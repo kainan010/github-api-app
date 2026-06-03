@@ -10,9 +10,6 @@
 
 Um cliente nativo do **GitHub** para Android completamente modernizado, construído com as melhores práticas de engenharia de software do ecossistema Android moderno. O aplicativo adota uma arquitetura limpa (**Clean Architecture**), injeção de dependência flexível com **Koin**, cache local offline-first com **Room**, e uma interface dinâmica e responsiva em **Jetpack Compose** com uma estética futurista **Cyberpunk Neon Dark Mode**.
 
-> [!NOTE]
-> Este projeto foi transformado de um scaffold vazio e antigo para um aplicativo móvel de alta performance, 100% reescrito em Kotlin com foco absoluto em modularidade, testabilidade e design premium.
-
 ---
 
 ## 📱 Demonstração de Uso
